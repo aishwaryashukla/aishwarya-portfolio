@@ -180,13 +180,13 @@ export default function Work() {
           titleId="work-title"
           index="01"
           label="Selected work"
-          aside="All live"
+          aside="Live &amp; in progress"
           title={
             <>
               Products I&apos;ve designed, built <em>and shipped.</em>
             </>
           }
-          intro="Independent products I've taken from idea to production, covering product thinking, UX, full-stack engineering, AI and deployment. Everything here is live, so feel free to try it."
+          intro="Independent products I've taken from idea to production, covering product thinking, UX, full-stack engineering, AI and deployment. Most of it is live, so feel free to try it."
         />
 
         <div className={styles.features}>

@@ -17,6 +17,7 @@ Almost everything lives in **`src/content/site.ts`**:
 | Awards, education, certification | `credentials` |
 | Services and engagement steps | `services`, `engagementSteps` |
 | About text, facts and toolkit | `about` |
+| Google Analytics measurement ID | `site.googleAnalyticsId` |
 
 Other things you may want to change:
 
@@ -24,6 +25,7 @@ Other things you may want to change:
 - **Portrait**: `src/assets/portrait.jpg` (4:5).
 - **Résumé**: `public/Aishwarya-Shukla-Resume.pdf`. Set `site.resume` to `null` to hide every résumé button.
 - **Contact form topics**: `src/content/contact.ts`.
+- **Project management tools**: names, descriptions and page titles are in `src/content/tools.ts`. Each tool has a page in `src/app/tools/<slug>/page.tsx` (the guide text lives there) and a component in `src/components/tools/`.
 - **Colours, type and spacing**: the tokens at the top of `src/app/globals.css`, with a light and a dark theme.
 - **Social share image and icons**: `src/app/opengraph-image.png`, `twitter-image.png`, `icon.png`, `apple-icon.png` and `favicon.ico`.
 
@@ -46,7 +48,20 @@ npm run build
 Copy `.env.example` to `.env.local`:
 
 - `BREVO_API_KEY` sends contact form messages through Brevo (`src/app/api/contact/route.ts`).
-- `NEXT_PUBLIC_GA_ID` sets the Google Analytics measurement ID. It is optional and read at build time.
+- `NEXT_PUBLIC_GA_ID` is optional. It overrides `site.googleAnalyticsId` and is read at build time.
+
+## Analytics
+
+Google Analytics 4 loads on every page in production builds only, so `npm run dev` never counts as traffic. Besides page views, the site sends these events (never anything a visitor types):
+
+| Event | When |
+| --- | --- |
+| `generate_lead` | The contact form is sent (with the chosen topic) |
+| `pm_tool_use` | A visitor first edits a tool during a visit |
+| `pm_tool_export` | A tool is exported to CSV |
+| `pm_tool_example` / `pm_tool_clear` | "Load example" or "Start blank" is used |
+
+Each `pm_tool_*` event has a `tool` parameter (`three_point_estimator` or `risk_register`). To report on it in GA, register `tool` and `topic` as event-scoped custom dimensions (Admin → Custom definitions).
 
 ## Deployment
 

@@ -5,6 +5,7 @@ import { useState, type FormEvent } from "react";
 import { ArrowRight, Check } from "@/components/Icons";
 import { contactTopics, type ContactTopic } from "@/content/contact";
 import { site } from "@/content/site";
+import { trackEvent } from "@/lib/analytics";
 import styles from "./Contact.module.css";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -47,6 +48,8 @@ export default function ContactForm() {
         body: JSON.stringify(form),
       });
       setStatus(response.ok ? "sent" : "error");
+      // Counts enquiries in Google Analytics: the topic only, never what was typed.
+      if (response.ok) trackEvent("generate_lead", { form: "contact", topic: form.topic });
     } catch {
       setStatus("error");
     }

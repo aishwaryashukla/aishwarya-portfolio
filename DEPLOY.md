@@ -13,18 +13,19 @@ git pull origin main
 
 ### 2. Verify Environment Variables
 
-Ensure your `.env` file exists and contains your API key. If you need to update it:
+`docker-compose.yml` reads `.env.local`, so make sure that file exists and contains your Brevo API key. If you need to update it:
 
 ```bash
-nano .env
+nano .env.local
 ```
 
 Ensure it contains:
 
 ```text
-BREVO_API_KEY=xkeysib-d727cce...
-NEXT_PUBLIC_GA_ID=G-CZN1CPEHPH
+BREVO_API_KEY=your_brevo_api_key
 ```
+
+The Google Analytics measurement ID is set in `src/content/site.ts` (`googleAnalyticsId`), so it no longer needs to be in this file.
 
 ### 3. Build and Deploy with Docker Compose
 

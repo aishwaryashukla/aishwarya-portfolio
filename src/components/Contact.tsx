@@ -11,7 +11,7 @@ export default function Contact() {
         <div className={styles.card} data-reveal>
           <div className={styles.intro}>
             <p className={`label ${styles.kicker}`}>
-              <span>05</span> Contact
+              <span>06</span> Contact
             </p>
             <h2 id="contact-title" className={`display ${styles.title}`}>
               Have a role or a project in mind? <em>Let&apos;s talk.</em>

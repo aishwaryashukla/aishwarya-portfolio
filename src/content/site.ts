@@ -26,12 +26,19 @@ export const site = {
   description:
     "Aishwarya Shukla is a Hong Kong–based technology and AI leader with 15+ years building data platforms, risk analytics and AI for global investment teams, and a builder of independent web and mobile products.",
   availability: "Available for select projects",
+  /**
+   * Google Analytics 4 measurement ID. It is public (it appears in every page),
+   * so it lives here rather than in a secret. Only production builds load GA.
+   * NEXT_PUBLIC_GA_ID, if set at build time, overrides it. Set to `null` to turn analytics off.
+   */
+  googleAnalyticsId: "G-CZN1CPEHPH" as string | null,
 };
 
 export const nav = [
   { href: "#work", label: "Work" },
   { href: "#experience", label: "Experience" },
   { href: "#services", label: "Services" },
+  { href: "#tools", label: "Tools" },
   { href: "#about", label: "About" },
 ];
 
@@ -67,7 +74,7 @@ export const highlights = [
   { value: "15+", label: "Years building and leading technology in finance" },
   { value: "40%", label: "Less manual work from portfolio analytics frameworks I built" },
   { value: "3×", label: "BlackRock APAC Hackathon champion — 2021, 2022, 2024" },
-  { value: "6", label: "Products and websites designed and shipped independently" },
+  { value: "8", label: "Products and websites designed and shipped independently" },
 ];
 
 export type Project = {
@@ -156,6 +163,42 @@ export const featuredProjects: Project[] = [
     image: senseisamShot,
     imageAlt: "SenseiSam test marketplace with filters for curriculum, grade and subject",
     plate: ["#23b9a9", "#2a62d4"],
+  },
+  {
+    slug: "commodity-trade",
+    name: "Commodity Trade",
+    kicker: "Physical commodity trading · Decision platform",
+    summary:
+      "A deal desk for physical commodity traders who still price trades in Excel. It takes one bulk, breakbulk or container deal from setup through a full landed-cost build-up, margin and risk to an Incoterm recommendation and a trade memo, and every number can be traced back to its formula and inputs.",
+    highlights: [
+      "Pricing engine that builds the cost ladder (freight, bunker, insurance, finance, FX) and recommends an Incoterm",
+      "Click any figure to see its formula and where each input came from, plus side-by-side bulk, breakbulk and container scenarios",
+      "Live data from IMF PortWatch, the World Bank and the ECB, live AIS vessel tracking, stress testing and a native SwiftUI iOS app",
+    ],
+    role: "Product, architecture and full-stack engineering",
+    stack: ["Python", "Django", "React", "SwiftUI"],
+    links: [],
+    domain: "Private platform",
+    plate: ["#2f9e6b", "#14532d"],
+    plateNote: "Cost · Margin · Risk · Decision",
+  },
+  {
+    slug: "nearmynest",
+    name: "NearMyNest",
+    kicker: "Community marketplace · Local services",
+    summary:
+      "A noticeboard for residential societies. Neighbours list what they offer, from tutoring and baking to repairs, and residents find providers sorted by distance: same tower first, then the podium, then the neighbourhood.",
+    highlights: [
+      "Proximity ranking built around a resident's own society and tower",
+      "Compare two or three providers side by side on price, hours and experience",
+      "Listings go live in about two minutes, with every listing checked by a moderator",
+    ],
+    role: "Product, design and full-stack engineering",
+    stack: ["Next.js", "React", "Django", "PostgreSQL"],
+    links: [{ label: "nearmynest.com", href: "https://nearmynest.com" }],
+    domain: "nearmynest.com",
+    plate: ["#ff8a4c", "#b4361b"],
+    plateNote: "Same tower first",
   },
 ];
 

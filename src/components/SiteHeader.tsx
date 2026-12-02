@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import { ArrowRight, Close, Download, LinkedIn, Menu } from "@/components/Icons";
@@ -22,8 +23,12 @@ export default function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
+  // The tool pages live under /tools and belong to the home page's Tools section.
+  const current = pathname.startsWith("/tools") ? "#tools" : active;
 
-  // Highlight the nav link for the section currently in view.
+  // Highlight the nav link for the section currently in view. Re-runs after client-side
+  // navigation, because the sections it observed belong to the previous page.
   useEffect(() => {
     const sections = nav
       .map((item) => document.getElementById(item.href.slice(1)))
@@ -45,7 +50,7 @@ export default function SiteHeader() {
     );
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, []);
+  }, [pathname]);
 
   // While the mobile menu is open: lock page scroll, close on Escape, focus the first link.
   useEffect(() => {
@@ -96,7 +101,7 @@ export default function SiteHeader() {
                   <Link
                     href={`/${item.href}`}
                     className={styles.navLink}
-                    aria-current={active === item.href ? "true" : undefined}
+                    aria-current={current === item.href ? "true" : undefined}
                   >
                     {item.label}
                   </Link>

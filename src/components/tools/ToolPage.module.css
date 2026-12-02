@@ -1,0 +1,400 @@
+.page {
+  padding-top: calc(var(--header-h) + clamp(28px, 4vw, 56px));
+}
+
+/* Hero ------------------------------------------------------------------------------ */
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.crumbs li {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.crumbs li + li::before {
+  content: "/";
+  color: var(--line-strong);
+}
+
+.crumbs a {
+  transition: color 0.2s ease;
+}
+
+.crumbs a:hover {
+  color: var(--accent);
+}
+
+.crumbs [aria-current="page"] {
+  color: var(--ink-2);
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: end;
+  gap: 28px clamp(32px, 6vw, 96px);
+  margin-top: clamp(36px, 5vw, 64px);
+}
+
+.kicker {
+  display: flex;
+  gap: 10px;
+}
+
+.kicker span {
+  color: var(--accent);
+}
+
+.title {
+  margin-top: 18px;
+  font-size: clamp(3rem, 1.8rem + 4.4vw, 6rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 30em;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.promises {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 20px;
+}
+
+/* Tool ---------------------------------------------------------------------------------- */
+
+.tool {
+  margin-top: clamp(40px, 5vw, 64px);
+}
+
+/* Guide ---------------------------------------------------------------------------------- */
+
+.guide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
+  align-items: start;
+  gap: clamp(40px, 6vw, 96px);
+  padding-block: clamp(80px, 9vw, 136px);
+}
+
+.prose {
+  max-width: 42rem;
+  color: var(--ink-2);
+}
+
+.prose > * + * {
+  margin-top: 18px;
+}
+
+.prose h2 {
+  margin-top: clamp(48px, 5vw, 64px);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.5rem + 1.6vw, 3rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.prose h2:first-child {
+  margin-top: 0;
+}
+
+.prose h2 em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.prose h3 {
+  margin-top: 32px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.prose p {
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+.prose strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.prose ul,
+.prose ol {
+  display: grid;
+  gap: 10px;
+}
+
+.prose ul li,
+.prose ol li {
+  position: relative;
+  padding-left: 22px;
+  line-height: 1.65;
+}
+
+.prose ul li::before {
+  content: "";
+  position: absolute;
+  top: 0.7em;
+  left: 2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+}
+
+.prose ol {
+  counter-reset: guide;
+}
+
+.prose ol li {
+  counter-increment: guide;
+  padding-left: 32px;
+}
+
+.prose ol li::before {
+  content: counter(guide);
+  position: absolute;
+  top: 0.15em;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+}
+
+/* Use <div className={styles.formula}> through the exported `guideStyles`. */
+.formula {
+  display: grid;
+  gap: 10px;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  color: var(--ink);
+}
+
+.formula p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  line-height: 1.5;
+}
+
+.formula span {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.table caption {
+  padding-bottom: 10px;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.table th,
+.table td {
+  padding: 11px 12px 11px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.table thead th {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.table tbody th {
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.table td {
+  color: var(--ink-2);
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+/* Aside ---------------------------------------------------------------------------------- */
+
+.aside {
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+  display: grid;
+  gap: 16px;
+}
+
+.asideCard {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.otherTools {
+  margin-top: 14px;
+}
+
+.otherTool {
+  display: grid;
+  gap: 8px;
+}
+
+.otherName {
+  font-size: 1.75rem;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  transition: color 0.2s ease;
+}
+
+.otherSummary {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.otherCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.otherCta svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.otherTool:hover .otherName,
+.otherTool:hover .otherCta {
+  color: var(--accent);
+}
+
+.otherTool:hover .otherCta svg {
+  transform: translateX(3px);
+}
+
+.helpCard {
+  border-color: transparent;
+  background:
+    radial-gradient(80% 70% at 0% 0%, color-mix(in srgb, var(--accent) 34%, transparent), transparent 70%),
+    var(--inverse);
+  color: var(--on-inverse);
+}
+
+:root[data-theme="dark"] .helpCard {
+  border-color: var(--inverse-line);
+}
+
+.helpLabel {
+  color: var(--on-inverse-muted);
+}
+
+.helpTitle {
+  margin-top: 14px;
+  font-size: 1.875rem;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.helpTitle em {
+  font-style: italic;
+  color: #9aa8ff;
+}
+
+.helpText {
+  margin-top: 12px;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--on-inverse-muted);
+}
+
+.helpActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 22px;
+}
+
+.helpLink {
+  color: var(--on-inverse);
+}
+
+.helpLink:hover {
+  color: #9aa8ff;
+}
+
+/* Responsive ------------------------------------------------------------------------------ */
+
+@media (max-width: 960px) {
+  .heroGrid,
+  .guide {
+    grid-template-columns: 1fr;
+  }
+
+  .aside {
+    position: static;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+}

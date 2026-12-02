@@ -6,7 +6,6 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import RevealObserver from "@/components/RevealObserver";
 import { site } from "@/content/site";
 
 const geist = Geist({
@@ -31,7 +30,7 @@ const instrumentSerif = Instrument_Serif({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: site.title,
+  title: { default: site.title, template: `%s | ${site.name}` },
   description: site.description,
   applicationName: site.name,
   authors: [{ name: site.name, url: site.url }],
@@ -76,6 +75,9 @@ export const viewport: Viewport = {
   ],
 };
 
+// Analytics only runs in production builds, so local development doesn't count as traffic.
+const gaId = process.env.NODE_ENV === "production" ? process.env.NEXT_PUBLIC_GA_ID || site.googleAnalyticsId : null;
+
 // Resolves the colour theme before first paint to avoid a flash of the wrong theme.
 const themeScript = `(function(){var r=document.documentElement;try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}r.dataset.theme=t}catch(e){r.dataset.theme="light"}})();`;
 
@@ -88,6 +90,8 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${geist.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
+      // Lets Next.js jump (rather than smooth-scroll) on route changes, e.g. from /tools back to /#tools.
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <head>
@@ -100,9 +104,8 @@ export default function RootLayout({
         <SiteHeader />
         {children}
         <SiteFooter />
-        <RevealObserver />
       </body>
-      {process.env.NEXT_PUBLIC_GA_ID && <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />}
+      {gaId && <GoogleAnalytics gaId={gaId} />}
     </html>
   );
 }

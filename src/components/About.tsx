@@ -10,7 +10,7 @@ export default function About() {
       <div className="container">
         <SectionHeading
           titleId="about-title"
-          index="04"
+          index="05"
           label="About"
           title={
             <>

@@ -4,7 +4,9 @@ import Contact from "@/components/Contact";
 import Experience from "@/components/Experience";
 import Hero from "@/components/Hero";
 import Highlights from "@/components/Highlights";
+import RevealObserver from "@/components/RevealObserver";
 import Services from "@/components/Services";
+import Tools from "@/components/Tools";
 import Work from "@/components/Work";
 import { about, site } from "@/content/site";
 
@@ -37,8 +39,11 @@ export default function Home() {
       <Work />
       <Experience />
       <Services />
+      <Tools />
       <About />
       <Contact />
+      {/* Lives with the page (not the layout) so it re-runs after client-side navigation back here. */}
+      <RevealObserver />
     </main>
   );
 }
