@@ -4,10 +4,10 @@ Following these steps will deploy the latest changes from your GitHub repository
 
 ### 1. Update Code from GitHub
 
-Navigate to your project directory on the Hostinger VPS and pull the latest changes:
+SSH into the Hostinger VPS, go to the project directory (it lives in `/var/www`, not your home folder) and pull the latest changes:
 
 ```bash
-cd ~/aishwarya-portfolio
+cd /var/www/aishwarya-portfolio
 git pull origin main
 ```
 
