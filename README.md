@@ -61,7 +61,11 @@ Google Analytics 4 loads on every page in production builds only, so `npm run de
 | `pm_tool_export` | A tool is exported to CSV |
 | `pm_tool_example` / `pm_tool_clear` | "Load example" or "Start blank" is used |
 
-Each `pm_tool_*` event has a `tool` parameter (`three_point_estimator` or `risk_register`). To report on it in GA, register `tool` and `topic` as event-scoped custom dimensions (Admin → Custom definitions).
+Each `pm_tool_*` event has a `tool` parameter (`three_point_estimator` or `risk_register`). In GA these are reported as the custom dimensions "Tool" (`tool`) and "Enquiry topic" (`topic`).
+
+### Leaving out your own visits
+
+Open any page with `?exclude-me` (for example `https://aishwaryashukla.info/?exclude-me`) once in each browser and phone you use. From then on that browser's hits are tagged `traffic_type=internal`, which GA's active "Internal Traffic" data filter drops, whatever network you are on. A small notice confirms it. `?include-me` undoes it, and so does clearing the browser's site data. The logic is in `src/lib/analyticsExclusion.ts`.
 
 ## Deployment
 

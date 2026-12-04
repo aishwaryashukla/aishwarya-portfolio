@@ -4,9 +4,11 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 
 // Global styles load first so component CSS modules can override shared classes like .btn.
 import "./globals.css";
+import AnalyticsNotice from "@/components/AnalyticsNotice";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { site } from "@/content/site";
+import { exclusionScript } from "@/lib/analyticsExclusion";
 
 const geist = Geist({
   subsets: ["latin"],
@@ -96,6 +98,8 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* Must run before the GA snippet: it tags the owner's own visits (?exclude-me) as internal traffic. */}
+        {gaId && <script dangerouslySetInnerHTML={{ __html: exclusionScript }} />}
       </head>
       <body>
         <a href="#main" className="skip-link">
@@ -104,6 +108,7 @@ export default function RootLayout({
         <SiteHeader />
         {children}
         <SiteFooter />
+        {gaId && <AnalyticsNotice />}
       </body>
       {gaId && <GoogleAnalytics gaId={gaId} />}
     </html>
