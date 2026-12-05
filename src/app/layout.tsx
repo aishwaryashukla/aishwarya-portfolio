@@ -98,8 +98,9 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        {/* Must run before the GA snippet: it tags the owner's own visits (?exclude-me) as internal traffic. */}
-        {gaId && <script dangerouslySetInnerHTML={{ __html: exclusionScript }} />}
+        {/* Must run before the GA snippet: it tags the owner's own visits (?exclude-me) as internal traffic.
+            It runs in development too (without GA) so the switch and its notice can be tried locally. */}
+        <script dangerouslySetInnerHTML={{ __html: exclusionScript }} />
       </head>
       <body>
         <a href="#main" className="skip-link">
@@ -108,7 +109,7 @@ export default function RootLayout({
         <SiteHeader />
         {children}
         <SiteFooter />
-        {gaId && <AnalyticsNotice />}
+        <AnalyticsNotice />
       </body>
       {gaId && <GoogleAnalytics gaId={gaId} />}
     </html>
