@@ -1,0 +1,488 @@
+.tool {
+  min-width: 0;
+}
+
+.disclaimer {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border: 1px solid color-mix(in srgb, #fab219 45%, var(--line));
+  border-radius: 14px;
+  background: color-mix(in srgb, #fab219 12%, var(--surface));
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.disclaimer strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.groupTitle {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.empty {
+  padding: 36px 8px;
+  line-height: 1.55;
+}
+
+.strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Holdings */
+
+.holdingsHead,
+.holding {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) 128px 100px 36px;
+  align-items: center;
+  gap: 8px;
+}
+
+.holdingsHead {
+  margin-bottom: -8px;
+}
+
+.holdings {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.number {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.cellName,
+.cellAmount,
+.cellVol {
+  min-width: 0;
+}
+
+.mobileLabel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.holding .volInput {
+  padding-right: 26px;
+}
+
+.remove:disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.rowError {
+  grid-column: 2 / -1;
+}
+
+/* Correlation matrix */
+
+.matrixWrap {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.matrix {
+  border-collapse: separate;
+  border-spacing: 3px;
+  margin: 0 -3px;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.matrix thead th {
+  padding: 0 0 2px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-align: center;
+}
+
+.matrix tbody th {
+  max-width: 170px;
+  padding-right: 8px;
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.matrixNumber {
+  display: inline-block;
+  width: 18px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--muted);
+}
+
+.matrixName {
+  display: inline-block;
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
+  color: var(--ink-2);
+}
+
+.matrix td {
+  width: 58px;
+  min-width: 58px;
+  height: 38px;
+  padding: 0;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.diagonal {
+  background: var(--paper);
+  color: var(--muted);
+}
+
+.cell,
+.mirror,
+.swatch {
+  --tint: transparent;
+  background: color-mix(in srgb, var(--tint) calc(var(--strength, 0) * 55%), var(--paper));
+}
+
+.cell[data-sign="pos"],
+.mirror[data-sign="pos"],
+.swatch[data-sign="pos"] {
+  --tint: #e8743b;
+}
+
+.cell[data-sign="neg"],
+.mirror[data-sign="neg"],
+.swatch[data-sign="neg"] {
+  --tint: var(--accent);
+}
+
+.mirror {
+  color: var(--muted);
+}
+
+.corrInput {
+  width: 100%;
+  height: 38px;
+  padding: 0 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.corrInput:hover {
+  border-color: var(--line-strong);
+}
+
+.corrInput:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.corrInput[aria-invalid="true"] {
+  border-color: #d03b3b;
+}
+
+.matrixLegend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-top: 10px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-left: 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.swatch:first-child {
+  margin-left: 0;
+}
+
+.swatch[data-sign="pos"],
+.swatch[data-sign="neg"] {
+  --strength: 0.8;
+}
+
+/* Settings */
+
+.settings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+}
+
+.horizons {
+  flex-wrap: wrap;
+}
+
+/* Results: money vs risk */
+
+.sharesLegend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: -2px 0 12px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.legendBar {
+  display: inline-block;
+  width: 16px;
+  height: 6px;
+  border-radius: 999px;
+}
+
+.legendBar + .legendBar,
+.legendMoney + .legendRisk {
+  margin-left: 10px;
+}
+
+.legendMoney,
+.moneyBar {
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.legendRisk,
+.riskBar {
+  background: var(--accent);
+}
+
+.shares {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.share {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  font-size: 0.875rem;
+}
+
+.shareValues {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.shareValues strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.shareTrack {
+  grid-column: 1 / -1;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--paper);
+}
+
+.shareTrack + .shareTrack {
+  margin-top: -1px;
+}
+
+.moneyBar,
+.riskBar {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  border-radius: 999px;
+  transition: width 0.4s var(--ease-out);
+}
+
+/* Results: crisis comparison */
+
+.crisisHint {
+  margin: -4px 0 10px;
+}
+
+.compare {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.compare thead th {
+  padding: 0 0 8px 12px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: right;
+  color: var(--muted);
+}
+
+.compare thead td {
+  border-bottom: 1px solid var(--line);
+}
+
+.compare tbody th,
+.compare tbody td {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.compare tbody th {
+  font-weight: 500;
+  text-align: left;
+  color: var(--ink-2);
+}
+
+.compare tbody td {
+  padding-left: 12px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.compare tbody td:last-child {
+  font-weight: 600;
+}
+
+/* Results: distribution chart */
+
+.curveArea {
+  fill: var(--accent);
+  opacity: 0.08;
+}
+
+.tail {
+  fill: var(--accent);
+  opacity: 0.45;
+}
+
+.curveLine {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.zero {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.varLine {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.esLine {
+  stroke: var(--muted);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.markerText {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  fill: var(--muted);
+}
+
+.markerStrong {
+  font-weight: 600;
+  fill: var(--ink);
+}
+
+.crosshair {
+  stroke: var(--muted);
+  stroke-width: 1;
+  opacity: 0.6;
+}
+
+@media (max-width: 560px) {
+  .holdingsHead {
+    display: none;
+  }
+
+  .holding {
+    grid-template-columns: 18px minmax(0, 1fr) minmax(0, 1fr) 36px;
+    grid-template-areas:
+      "num name name remove"
+      ". amount vol .";
+    align-items: end;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .number {
+    grid-area: num;
+    align-self: center;
+    padding-top: 18px;
+  }
+
+  .cellName {
+    grid-area: name;
+  }
+
+  .cellAmount {
+    grid-area: amount;
+  }
+
+  .cellVol {
+    grid-area: vol;
+  }
+
+  .remove {
+    grid-area: remove;
+  }
+
+  .mobileLabel {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+  }
+
+  .rowError {
+    grid-column: 2 / 4;
+  }
+
+  .matrixName {
+    max-width: 76px;
+  }
+
+  .matrix td {
+    width: 50px;
+    min-width: 50px;
+  }
+}

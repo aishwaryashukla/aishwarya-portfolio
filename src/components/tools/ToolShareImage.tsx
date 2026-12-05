@@ -1,8 +1,11 @@
 import { ImageResponse } from "next/og";
 
 import { site } from "@/content/site";
-import type { Tool } from "@/content/tools";
+import { categories, type Tool } from "@/content/tools";
+import { assess, exampleUseCase } from "@/lib/aiReadiness";
 import { chanceWithinWeeks, exampleForecast, forecastWhen, parseHistory } from "@/lib/forecast";
+import { evaluate, exampleInputs } from "@/lib/llmCost";
+import { analyse, exampleCorrelations, exampleHoldings } from "@/lib/portfolioRisk";
 
 /**
  * Share card (Open Graph image) for a tool page, drawn at build time with the
@@ -89,6 +92,83 @@ function parseExample() {
   return history.status === "ok" ? history.values : [1];
 }
 
+/** The LLM calculator's example: cumulative net position, paying back after the build. */
+function Payback() {
+  const { cumulative, payback } = evaluate(exampleInputs);
+  const months = cumulative.length - 1;
+  const low = Math.min(0, ...cumulative);
+  const high = Math.max(0, ...cumulative);
+  const left = 24;
+  const right = 356;
+  const top = 30;
+  const bottom = 240;
+  const x = (month: number) => left + (month / months) * (right - left);
+  const y = (value: number) => top + ((high - value) / (high - low)) * (bottom - top);
+  const line = cumulative.map((value, month) => `${month ? "L" : "M"}${x(month).toFixed(1)},${y(value).toFixed(1)}`).join("");
+  return (
+    <svg width="380" height="270" viewBox="0 0 380 270">
+      <path d={`${line}L${x(months)},${y(0)}L${x(0)},${y(0)}Z`} fill={colors.accent} fillOpacity="0.1" />
+      <line x1={left} x2={right} y1={y(0)} y2={y(0)} stroke="#cfc9bc" strokeWidth="2" />
+      {payback !== null && (
+        <line x1={x(payback)} x2={x(payback)} y1={top - 10} y2={bottom} stroke={colors.ink} strokeWidth="3" strokeDasharray="7 6" />
+      )}
+      <path d={line} fill="none" stroke={colors.accent} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function BarRows({ rows }: { rows: { label: string; bars: { value: number; strong: boolean }[] }[] }) {
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 16, width: 340 }}>
+      {rows.map((row) => (
+        <div key={row.label} style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+          <span style={{ fontSize: 19, color: colors.muted }}>{row.label}</span>
+          {row.bars.map((bar, index) => (
+            <div key={index} style={{ display: "flex", width: "100%", height: 10, borderRadius: 999, background: colors.paper }}>
+              <div
+                style={{
+                  display: "flex",
+                  width: `${Math.max(1, bar.value * 100)}%`,
+                  height: "100%",
+                  borderRadius: 999,
+                  background: colors.accent,
+                  opacity: bar.strong ? 1 : 0.3,
+                }}
+              />
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** The scorecard's example: score by area, with weaker areas faded. */
+function Score() {
+  const { areaScores } = assess(exampleUseCase.answers);
+  return (
+    <BarRows
+      rows={areaScores.map((area) => ({ label: area.name, bars: [{ value: (area.score ?? 0) / 100, strong: (area.score ?? 0) >= 75 }] }))}
+    />
+  );
+}
+
+/** The portfolio example: each holding's share of the money (faded) and of the risk. */
+function Risk() {
+  const result = analyse(exampleHoldings, exampleCorrelations, "95", "1m");
+  return (
+    <BarRows
+      rows={exampleHoldings.slice(0, 3).map((holding, i) => ({
+        label: holding.name,
+        bars: [
+          { value: result.weights[i], strong: false },
+          { value: Math.max(0, result.riskShares[i]), strong: true },
+        ],
+      }))}
+    />
+  );
+}
+
 function Heat() {
   const marked: Record<string, string> = { "4-5": "R5", "4-4": "R2", "3-5": "R4", "4-3": "R3", "2-4": "R1" };
   return (
@@ -134,7 +214,17 @@ function Heat() {
   );
 }
 
-export function toolShareImage(tool: Tool, title: [string, string], visual: "curve" | "heat" | "bars") {
+const visuals = {
+  curve: Curve,
+  heat: Heat,
+  bars: Bars,
+  payback: Payback,
+  score: Score,
+  risk: Risk,
+};
+
+export function toolShareImage(tool: Tool, title: [string, string], visual: keyof typeof visuals) {
+  const Visual = visuals[visual];
   return new ImageResponse(
     (
       <div
@@ -153,7 +243,7 @@ export function toolShareImage(tool: Tool, title: [string, string], visual: "cur
           <div style={{ display: "flex", flexDirection: "column", maxWidth: 600 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 22, letterSpacing: 3, color: colors.muted }}>
               <div style={{ display: "flex", width: 14, height: 14, borderRadius: 999, background: colors.accent }} />
-              FREE PROJECT MANAGEMENT TOOL
+              FREE {categories[tool.category].label.toUpperCase()} TOOL
             </div>
             <div
               style={{
@@ -187,7 +277,7 @@ export function toolShareImage(tool: Tool, title: [string, string], visual: "cur
               boxShadow: "0 30px 60px -30px rgba(16,18,22,0.35)",
             }}
           >
-            {visual === "curve" ? <Curve /> : visual === "heat" ? <Heat /> : <Bars />}
+            <Visual />
           </div>
         </div>
 

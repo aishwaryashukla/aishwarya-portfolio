@@ -268,6 +268,11 @@
   color: var(--ink-2);
 }
 
+/* For tables whose row headers are phrases rather than short labels. */
+.table.wrapRows tbody th {
+  white-space: normal;
+}
+
 .tableWrap {
   overflow-x: auto;
 }
@@ -390,7 +395,8 @@
 @media (max-width: 960px) {
   .heroGrid,
   .guide {
-    grid-template-columns: 1fr;
+    /* minmax(0, …) so a wide table scrolls inside its box instead of widening the page. */
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .aside {

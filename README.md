@@ -25,7 +25,7 @@ Other things you may want to change:
 - **Portrait**: `src/assets/portrait.jpg` (4:5).
 - **Résumé**: `public/Aishwarya-Shukla-Resume.pdf`. Set `site.resume` to `null` to hide every résumé button.
 - **Contact form topics**: `src/content/contact.ts`.
-- **Project management tools**: names, descriptions and page titles are in `src/content/tools.ts`. Each tool has a page in `src/app/tools/<slug>/page.tsx` (the guide text lives there) and a component in `src/components/tools/`.
+- **Free tools** (project management, AI, and finance and risk): names, categories, descriptions and page titles are in `src/content/tools.ts`. Each tool has a page in `src/app/tools/<slug>/page.tsx` (the guide text lives there) and a component in `src/components/tools/`.
 - **Colours, type and spacing**: the tokens at the top of `src/app/globals.css`, with a light and a dark theme.
 - **Social share image and icons**: `src/app/opengraph-image.png`, `twitter-image.png`, `icon.png`, `apple-icon.png` and `favicon.ico`.
 
@@ -58,10 +58,10 @@ Google Analytics 4 loads on every page in production builds only, so `npm run de
 | --- | --- |
 | `generate_lead` | The contact form is sent (with the chosen topic) |
 | `pm_tool_use` | A visitor first edits a tool during a visit |
-| `pm_tool_export` | A tool is exported to CSV |
+| `pm_tool_export` | A tool is exported (`format` is `csv`, or `print` for the AI readiness brief) |
 | `pm_tool_example` / `pm_tool_clear` | "Load example" or "Start blank" is used |
 
-Each `pm_tool_*` event has a `tool` parameter (`three_point_estimator`, `risk_register` or `monte_carlo_forecast`). In GA these are reported as the custom dimensions "Tool" (`tool`) and "Enquiry topic" (`topic`).
+Each `pm_tool_*` event has a `tool` parameter: `three_point_estimator`, `risk_register`, `monte_carlo_forecast`, `llm_cost_calculator`, `ai_readiness_scorecard` or `portfolio_risk`. The events keep their `pm_` names for every tool so the history in GA stays continuous. In GA these are reported as the custom dimensions "Tool" (`tool`) and "Enquiry topic" (`topic`).
 
 ### Leaving out your own visits
 

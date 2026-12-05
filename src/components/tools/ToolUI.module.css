@@ -327,6 +327,371 @@
   border: 0;
 }
 
+/* Two-panel layout: inputs on the left, results on the right ----------------------- */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 440px);
+  align-items: start;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.inputsPanel,
+.resultsPanel {
+  min-width: 0;
+}
+
+.resultsPanel {
+  padding: 24px;
+}
+
+.fields {
+  display: grid;
+  gap: 24px;
+  padding: 20px 24px 26px;
+}
+
+.group {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.group + .group {
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.groupTitle {
+  float: left;
+  width: 100%;
+  padding: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.groupTitle + * {
+  clear: both;
+}
+
+.fieldGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 18px;
+}
+
+.field {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field .fieldLabel {
+  margin-bottom: 0;
+}
+
+fieldset.field {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+fieldset.field > legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 0;
+}
+
+fieldset.field > legend + * {
+  clear: both;
+}
+
+.affix {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.affix .input {
+  flex: 1;
+}
+
+.affixText {
+  position: absolute;
+  right: 11px;
+  font-size: 0.875rem;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.affix .withSuffix {
+  padding-right: 52px;
+}
+
+.prefix {
+  left: 11px;
+  right: auto;
+}
+
+.affix .withPrefix {
+  padding-left: 24px;
+}
+
+/* Results */
+
+.summary {
+  display: grid;
+  gap: 8px;
+}
+
+.heroValue {
+  font-size: clamp(2.5rem, 2rem + 1.6vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+
+.heroValue span {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--muted);
+}
+
+.heroSub {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 20px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--line);
+}
+
+.kpi {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+  background: var(--surface);
+}
+
+.kpi dt {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.kpi dd {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi dd small {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.section {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.sectionTitle {
+  margin-bottom: 10px;
+}
+
+.insight {
+  margin-top: 20px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--paper);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.insight strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.insight + .insight {
+  margin-top: 10px;
+}
+
+/* Charts */
+
+.chart {
+  margin: 22px 0 0;
+}
+
+.chartTitle {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.chartBox {
+  position: relative;
+  margin-top: 4px;
+}
+
+.chartBox svg {
+  display: block;
+  overflow: visible;
+}
+
+.axis {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+
+.grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.tick {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  fill: var(--muted);
+}
+
+.tickStrong {
+  font-weight: 600;
+  fill: var(--ink);
+}
+
+.hitArea {
+  fill: transparent;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.tooltip {
+  position: absolute;
+  top: -6px;
+  z-index: 2;
+  display: grid;
+  gap: 1px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: var(--shadow-md);
+  pointer-events: none;
+}
+
+.tooltip strong {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.tooltip span {
+  font-size: 0.75rem;
+  line-height: 1.3;
+  opacity: 0.75;
+}
+
+/* Ranked horizontal bars: a label, a bar and a value on each row. */
+.bars {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.barRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  font-size: 0.875rem;
+}
+
+.barLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-2);
+}
+
+.barValue {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.barTrack {
+  grid-column: 1 / -1;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--paper);
+}
+
+.barFill {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 0.4s var(--ease-out);
+}
+
+.barFillSoft {
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.barCurrent .barLabel {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+@media (min-width: 1081px) and (min-height: 1000px) {
+  .resultsPanel {
+    position: sticky;
+    top: calc(var(--header-h) + 16px);
+  }
+}
+
+@media (max-width: 1080px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .fields,
+  .resultsPanel {
+    padding-inline: 16px;
+  }
+
+  .fieldGrid {
+    gap: 14px 12px;
+  }
+}
+
 @media (max-width: 640px) {
   /* 16px stops iOS Safari zooming into the field on focus. */
   .input,

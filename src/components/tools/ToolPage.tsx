@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 
 import { ArrowRight, ArrowUpRight } from "@/components/Icons";
 import { site } from "@/content/site";
-import { toolPath, tools, type Tool } from "@/content/tools";
+import { categories, toolPath, tools, type Tool } from "@/content/tools";
 import styles from "./ToolPage.module.css";
 
 /** Page metadata for a tool, with its own canonical URL and share card text. */
@@ -13,7 +13,7 @@ export function toolMetadata(tool: Tool): Metadata {
   return {
     title: tool.seoTitle,
     description: tool.description,
-    keywords: [...tool.tags, "project management", "free tool", tool.name],
+    keywords: [...tool.tags, categories[tool.category].keyword, "free tool", tool.name],
     alternates: { canonical: path },
     openGraph: {
       type: "website",
@@ -52,7 +52,7 @@ function jsonLd(tool: Tool) {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-          { "@type": "ListItem", position: 2, name: "Project management tools", item: `${site.url}/#tools` },
+          { "@type": "ListItem", position: 2, name: `${categories[tool.category].label} tools`, item: `${site.url}/#tools` },
           { "@type": "ListItem", position: 3, name: tool.name, item: url },
         ],
       },
@@ -74,7 +74,12 @@ type Props = {
 
 export default function ToolPage({ tool, title, lead, children, guide }: Props) {
   const number = tools.indexOf(tool) + 1;
-  const others = tools.filter((item) => item !== tool);
+  const category = categories[tool.category];
+  // Tools from the same area first, then the rest.
+  const others = [
+    ...tools.filter((item) => item !== tool && item.category === tool.category),
+    ...tools.filter((item) => item.category !== tool.category),
+  ].slice(0, 4);
 
   return (
     <main id="main" className={styles.page}>
@@ -90,7 +95,7 @@ export default function ToolPage({ tool, title, lead, children, guide }: Props) 
               <Link href="/">Home</Link>
             </li>
             <li>
-              <Link href="/#tools">Project management</Link>
+              <Link href="/#tools">{category.label}</Link>
             </li>
             <li aria-current="page">{tool.name}</li>
           </ol>
@@ -99,7 +104,7 @@ export default function ToolPage({ tool, title, lead, children, guide }: Props) 
         <div className={styles.heroGrid}>
           <div>
             <p className={`label ${styles.kicker}`}>
-              <span>Tool {String(number).padStart(2, "0")}</span> Project management
+              <span>Tool {String(number).padStart(2, "0")}</span> {category.label}
             </p>
             <h1 className={`display ${styles.title}`}>{title}</h1>
           </div>

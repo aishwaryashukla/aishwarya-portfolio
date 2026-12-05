@@ -3,8 +3,11 @@ import type { ReactNode } from "react";
 
 import { ArrowRight } from "@/components/Icons";
 import SectionHeading from "@/components/SectionHeading";
-import { toolPath, tools } from "@/content/tools";
+import { categories, toolPath, tools } from "@/content/tools";
+import { assess, exampleUseCase, READY_SCORE } from "@/lib/aiReadiness";
 import { chanceWithinWeeks, exampleForecast, forecastWhen, parseHistory } from "@/lib/forecast";
+import { evaluate, exampleInputs } from "@/lib/llmCost";
+import { analyse, exampleCorrelations, exampleHoldings } from "@/lib/portfolioRisk";
 import { rating } from "@/lib/risk";
 import styles from "./Tools.module.css";
 
@@ -106,10 +109,91 @@ function BarsPreview() {
   );
 }
 
+/** Miniature of the LLM calculator's example: cumulative net position after launch. */
+function PaybackPreview() {
+  const { cumulative, payback } = evaluate(exampleInputs);
+  const months = cumulative.length - 1;
+  const low = Math.min(0, ...cumulative);
+  const high = Math.max(0, ...cumulative);
+  const x = (month: number) => 10 + (month / months) * 300;
+  const y = (value: number) => 20 + ((high - value) / (high - low)) * 108;
+  const line = cumulative.map((value, month) => `${month ? "L" : "M"}${x(month).toFixed(1)},${y(value).toFixed(1)}`).join("");
+
+  return (
+    <>
+      <svg viewBox="0 0 320 150" className={styles.curve}>
+        <path d={`${line}L${x(months)},${y(0)}L${x(0)},${y(0)}Z`} className={styles.curveArea} />
+        <line x1="10" x2="310" y1={y(0)} y2={y(0)} className={styles.curveAxis} />
+        {payback !== null && <line x1={x(payback)} x2={x(payback)} y1="12" y2="128" className={styles.paybackLine} />}
+        <path d={line} className={styles.curveLine} />
+      </svg>
+      <span className={styles.previewChip}>
+        Pays back in <strong>{payback !== null ? (Math.round(payback * 10) / 10).toString() : "–"}</strong> months
+      </span>
+    </>
+  );
+}
+
+/** Miniature of the scorecard's example: readiness by area against the "ready" line. */
+function ScorePreview() {
+  const result = assess(exampleUseCase.answers);
+  return (
+    <>
+      <div className={styles.scoreRows}>
+        {result.areaScores.map((area) => (
+          <span key={area.id} className={styles.scoreRow}>
+            <span className={styles.scoreName}>{area.name}</span>
+            <span className={styles.scoreTrack}>
+              <span
+                className={(area.score ?? 0) >= READY_SCORE ? styles.scoreFill : `${styles.scoreFill} ${styles.scoreSoft}`}
+                style={{ width: `${area.score ?? 0}%` }}
+              />
+              <span className={styles.scoreMark} />
+            </span>
+          </span>
+        ))}
+      </div>
+      <span className={styles.previewChip}>
+        <strong>{Math.round(result.score ?? 0)}</strong> / 100 · {result.verdict?.title}
+      </span>
+    </>
+  );
+}
+
+/** Miniature of the portfolio example: each holding's share of the money and of the risk. */
+function RiskPreview() {
+  const result = analyse(exampleHoldings, exampleCorrelations, "95", "1m");
+  return (
+    <>
+      <div className={styles.scoreRows}>
+        {exampleHoldings.slice(0, 3).map((holding, i) => (
+          <span key={holding.name} className={styles.scoreRow}>
+            <span className={styles.scoreName}>{holding.name}</span>
+            <span className={styles.pairTracks}>
+              <span className={styles.scoreTrack}>
+                <span className={`${styles.scoreFill} ${styles.scoreSoft}`} style={{ width: `${result.weights[i] * 100}%` }} />
+              </span>
+              <span className={styles.scoreTrack}>
+                <span className={styles.scoreFill} style={{ width: `${Math.max(0, result.riskShares[i]) * 100}%` }} />
+              </span>
+            </span>
+          </span>
+        ))}
+      </div>
+      <span className={styles.previewChip}>
+        <strong>{Math.round(result.weights[0] * 100)}%</strong> of money, <strong>{Math.round(result.riskShares[0] * 100)}%</strong> of risk
+      </span>
+    </>
+  );
+}
+
 const previews: Record<string, ReactNode> = {
   "three-point-estimator": <CurvePreview />,
   "risk-register": <HeatPreview />,
   "monte-carlo-forecast": <BarsPreview />,
+  "llm-cost-calculator": <PaybackPreview />,
+  "ai-readiness-scorecard": <ScorePreview />,
+  "portfolio-risk-calculator": <RiskPreview />,
 };
 
 export default function Tools() {
@@ -119,14 +203,14 @@ export default function Tools() {
         <SectionHeading
           titleId="tools-title"
           index="04"
-          label="Project management"
+          label="Free tools"
           aside="Free · No sign-up"
           title={
             <>
-              Tools I use to run projects, <em>free for you too.</em>
+              Tools I use at work, <em>free for you too.</em>
             </>
           }
-          intro="Three habits I rely on in delivery: estimate in ranges, forecast from what the team actually delivers, and keep risks where everyone can see them. These tools do all three. They run in your browser, save as you go and export to CSV, and nothing you type leaves your device."
+          intro="Six tools from the three areas I work in. For delivery: estimate in ranges, forecast from what the team actually delivers and keep risks in view. For AI: cost a use case and check it's ready before you build. For finance: see where a portfolio's risk really comes from. They run in your browser, save as you go and export to CSV, and nothing you type leaves your device."
         />
 
         <ul className={styles.grid}>
@@ -142,7 +226,9 @@ export default function Tools() {
               </div>
               <div className={styles.body}>
                 <div className={styles.meta}>
-                  <span className={`label ${styles.index}`}>Tool {String(index + 1).padStart(2, "0")}</span>
+                  <span className={`label ${styles.index}`}>
+                    Tool {String(index + 1).padStart(2, "0")} · {categories[tool.category].short}
+                  </span>
                   <span className={styles.tags}>
                     {tool.tags.map((tag) => (
                       <span key={tag} className="chip">

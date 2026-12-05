@@ -1,0 +1,389 @@
+.tool {
+  min-width: 0;
+}
+
+.optional {
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+/* Element plus class, so this wins over the shared .input height whatever the CSS order. */
+textarea.problem {
+  height: auto;
+  min-height: 64px;
+  padding: 10px 12px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+/* Questions */
+
+.areaTitle {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.areaIndex {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.question {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.questionText {
+  float: left;
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.options {
+  clear: both;
+  display: grid;
+  gap: 6px;
+}
+
+.option {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.option:hover {
+  border-color: var(--line-strong);
+}
+
+.option input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.option:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.option:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.optionText {
+  min-width: 0;
+}
+
+/* Results */
+
+.empty {
+  padding: 36px 8px;
+  line-height: 1.55;
+}
+
+.verdict {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.verdictDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--status);
+}
+
+.verdict[data-tone="good"] {
+  --status: #0ca30c;
+}
+
+.verdict[data-tone="warning"] {
+  --status: #fab219;
+}
+
+.verdict[data-tone="critical"] {
+  --status: #d03b3b;
+}
+
+.progress {
+  display: block;
+  height: 6px;
+  margin-top: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--paper);
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 0.3s var(--ease-out);
+}
+
+.track {
+  position: relative;
+}
+
+.readyMark {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  left: 75%;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--ink);
+  opacity: 0.55;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.legendMark {
+  display: inline-block;
+  width: 2px;
+  height: 12px;
+  border-radius: 1px;
+  background: var(--ink);
+  opacity: 0.55;
+}
+
+.blockers {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.blockers li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, #d03b3b 10%, var(--surface));
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.blockerIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: #d03b3b;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.steps {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  position: relative;
+  display: grid;
+  gap: 3px;
+  padding-left: 30px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ink);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--paper);
+}
+
+.steps strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Printable brief: hidden on screen, the only thing printed. */
+
+.brief {
+  display: none;
+}
+
+@media print {
+  :global(body) > *:not(.brief) {
+    display: none !important;
+  }
+
+  .brief {
+    display: block;
+    padding: 0;
+    font-family: var(--font-sans);
+    font-size: 10.5pt;
+    line-height: 1.45;
+    color: #101216;
+    background: #fff;
+  }
+
+  .brief h2 {
+    margin: 18pt 0 6pt;
+    font-size: 12pt;
+    font-weight: 600;
+  }
+
+  .brief ul,
+  .brief ol {
+    margin: 0;
+    padding-left: 16pt;
+  }
+
+  .brief li + li {
+    margin-top: 4pt;
+  }
+}
+
+@page {
+  margin: 16mm;
+}
+
+.briefKicker {
+  font-size: 8.5pt;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5d616a;
+}
+
+.briefTitle {
+  margin-top: 4pt;
+  font-family: var(--font-display);
+  font-size: 24pt;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.briefProblem {
+  margin-top: 6pt;
+  color: #2b2f36;
+}
+
+.briefScore {
+  display: flex;
+  align-items: center;
+  gap: 18pt;
+  margin-top: 14pt;
+  padding: 10pt 14pt;
+  border: 1px solid #e3dfd6;
+  border-radius: 8pt;
+}
+
+.briefScore strong {
+  font-size: 28pt;
+  font-weight: 600;
+}
+
+.briefVerdict {
+  font-weight: 600;
+}
+
+.briefTable {
+  width: 100%;
+  margin-top: 14pt;
+  border-collapse: collapse;
+}
+
+.briefTable th,
+.briefTable td {
+  padding: 6pt 6pt 6pt 0;
+  border-bottom: 1px solid #e3dfd6;
+  vertical-align: top;
+  text-align: left;
+}
+
+.briefTable thead th {
+  font-size: 8pt;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #5d616a;
+}
+
+.briefTable td:last-child {
+  text-align: right;
+  font-weight: 600;
+}
+
+.briefTable p + p {
+  margin-top: 3pt;
+}
+
+.briefTable em {
+  display: block;
+  font-style: normal;
+  color: #5d616a;
+}
+
+.briefFooter {
+  margin-top: 18pt;
+  font-size: 8pt;
+  color: #5d616a;
+}
