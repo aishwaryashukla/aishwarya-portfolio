@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { ArrowRight } from "@/components/Icons";
 import SectionHeading from "@/components/SectionHeading";
 import { toolPath, tools } from "@/content/tools";
+import { chanceWithinWeeks, exampleForecast, forecastWhen, parseHistory } from "@/lib/forecast";
 import { rating } from "@/lib/risk";
 import styles from "./Tools.module.css";
 
@@ -64,9 +65,51 @@ function HeatPreview() {
   );
 }
 
+/** Miniature of the forecast's example: chance of being done, week by week. */
+function BarsPreview() {
+  const history = parseHistory(exampleForecast.history);
+  const values = history.status === "ok" ? history.values : [1];
+  const forecast = forecastWhen(values, exampleForecast.remaining, exampleForecast.growth / 100);
+  const [first, last] = forecast.range;
+  const weeks = Array.from({ length: last - first + 1 }, (_, i) => first + i);
+  const p85 = forecast.percentiles.find((item) => item.level === 85)?.weeks ?? last;
+  const width = 320;
+  const base = 128;
+  const plot = 104;
+  const slot = 300 / weeks.length;
+  const y = (chance: number) => base - chance * plot;
+
+  return (
+    <>
+      <svg viewBox={`0 0 ${width} 150`} className={styles.curve}>
+        <line x1="10" x2="310" y1={y(0.85)} y2={y(0.85)} className={styles.barsGuide} />
+        {weeks.map((week, i) => {
+          const top = y(chanceWithinWeeks(forecast, week));
+          return (
+            <rect
+              key={week}
+              x={10 + i * slot + 3}
+              y={top}
+              width={slot - 6}
+              height={Math.max(1.5, base - top)}
+              rx="4"
+              className={week <= p85 ? styles.barStrong : styles.barSoft}
+            />
+          );
+        })}
+        <line x1="10" x2="310" y1={base} y2={base} className={styles.curveAxis} />
+      </svg>
+      <span className={styles.previewChip}>
+        <strong>85%</strong> done within {p85} weeks
+      </span>
+    </>
+  );
+}
+
 const previews: Record<string, ReactNode> = {
   "three-point-estimator": <CurvePreview />,
   "risk-register": <HeatPreview />,
+  "monte-carlo-forecast": <BarsPreview />,
 };
 
 export default function Tools() {
@@ -83,7 +126,7 @@ export default function Tools() {
               Tools I use to run projects, <em>free for you too.</em>
             </>
           }
-          intro="Two habits I rely on in delivery: estimate in ranges, and keep risks where everyone can see them. These tools do both. They run in your browser, save as you go and export to CSV, and nothing you type leaves your device."
+          intro="Three habits I rely on in delivery: estimate in ranges, forecast from what the team actually delivers, and keep risks where everyone can see them. These tools do all three. They run in your browser, save as you go and export to CSV, and nothing you type leaves your device."
         />
 
         <ul className={styles.grid}>

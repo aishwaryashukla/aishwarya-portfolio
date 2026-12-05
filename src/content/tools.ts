@@ -39,6 +39,17 @@ export const tools: Tool[] = [
     tags: ["Risk", "5×5 matrix", "Ownership"],
     analyticsId: "risk_register",
   },
+  {
+    slug: "monte-carlo-forecast",
+    name: "Monte Carlo forecast",
+    seoTitle: "Monte Carlo Delivery Forecast – Free Tool",
+    description:
+      "Free Monte Carlo forecasting tool for agile teams. Enter your weekly throughput to see when the remaining work is likely to be done, or how much you can finish by a date, with 50%, 70%, 85% and 95% confidence.",
+    summary:
+      "Replay your team's real weekly throughput 10,000 times to see when the remaining work will be done, or how much fits before a date.",
+    tags: ["Monte Carlo", "Throughput", "Agile"],
+    analyticsId: "monte_carlo_forecast",
+  },
 ];
 
 export function toolPath(tool: Tool) {

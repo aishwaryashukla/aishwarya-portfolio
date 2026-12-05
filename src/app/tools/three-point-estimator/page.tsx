@@ -122,7 +122,14 @@ export default function ThreePointEstimatorPage() {
               </Link>{" "}
               alongside your estimate.
             </li>
-            <li>Re-estimate as work completes. Ranges should narrow as the project goes on.</li>
+            <li>
+              Re-estimate as work completes. Ranges should narrow as the project goes on. Once the team has a few weeks
+              of delivery data, a{" "}
+              <Link href="/tools/monte-carlo-forecast" className="link">
+                Monte Carlo forecast
+              </Link>{" "}
+              from real throughput is usually more accurate than any estimate.
+            </li>
           </ol>
           <p>
             Your tasks are saved in this browser only, and nothing you type is sent anywhere. Use Export CSV to open the

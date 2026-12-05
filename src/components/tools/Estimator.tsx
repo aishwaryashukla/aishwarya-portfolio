@@ -5,6 +5,7 @@ import { useState, type PointerEvent as ReactPointerEvent } from "react";
 import { Download, Plus, Trash } from "@/components/Icons";
 import { getTool } from "@/content/tools";
 import { trackEvent } from "@/lib/analytics";
+import { placeLabel, separate } from "@/lib/chartLabels";
 import { downloadCsv } from "@/lib/csv";
 import { createPersistentStore, is, newId, usePersistentStore } from "@/lib/persistentStore";
 import {
@@ -499,22 +500,6 @@ function Results({
   );
 }
 
-type Label = { x: number; anchor: "start" | "end"; text: string; row: number };
-
-/** Places a marker label beside its line, flipping sides if it would run off the chart. */
-function placeLabel(x: number, text: string, prefer: "start" | "end", width: number): Label {
-  const estimate = text.length * 6.4 + 6;
-  let anchor = prefer;
-  if (anchor === "end" && x - estimate < 0) anchor = "start";
-  if (anchor === "start" && x + estimate > width) anchor = "end";
-  return { x: anchor === "start" ? x + 6 : x - 6, anchor, text, row: 0 };
-}
-
-function labelBox(label: Label) {
-  const estimate = label.text.length * 6.4;
-  return label.anchor === "start" ? [label.x, label.x + estimate] : [label.x - estimate, label.x];
-}
-
 function BellCurve({ project, deadline, unit }: { project: ProjectResult; deadline: number | null; unit: Unit }) {
   const [ref, width] = useElementWidth<HTMLDivElement>(360);
   const [hover, setHover] = useState<number | null>(null);
@@ -565,11 +550,7 @@ function BellCurve({ project, deadline, unit }: { project: ProjectResult; deadli
     deadline !== null && deadlineOnChart
       ? placeLabel(x(deadline), `Deadline ${formatAmount(deadline)}`, deadlineRight ? "start" : "end", width)
       : null;
-  if (deadlineLabel) {
-    const [a1, a2] = labelBox(expectedLabel);
-    const [b1, b2] = labelBox(deadlineLabel);
-    if (a1 < b2 + 4 && b1 < a2 + 4) deadlineLabel.row = 1;
-  }
+  if (deadlineLabel) separate(expectedLabel, deadlineLabel);
 
   const onPointer = (event: ReactPointerEvent<SVGRectElement>) => {
     const box = event.currentTarget.getBoundingClientRect();

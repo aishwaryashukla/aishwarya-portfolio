@@ -2,6 +2,7 @@ import { ImageResponse } from "next/og";
 
 import { site } from "@/content/site";
 import type { Tool } from "@/content/tools";
+import { chanceWithinWeeks, exampleForecast, forecastWhen, parseHistory } from "@/lib/forecast";
 
 /**
  * Share card (Open Graph image) for a tool page, drawn at build time with the
@@ -45,6 +46,47 @@ function Curve() {
       <path d={line} fill="none" stroke={colors.accent} strokeWidth="4" strokeLinecap="round" />
     </svg>
   );
+}
+
+/** The forecast's example: chance of being done, week by week, with the 85% week marked. */
+function Bars() {
+  const forecast = forecastWhen(parseExample(), exampleForecast.remaining, exampleForecast.growth / 100);
+  const [first, last] = forecast.range;
+  const weeks = Array.from({ length: last - first + 1 }, (_, i) => first + i);
+  const p85 = forecast.percentiles.find((item) => item.level === 85)?.weeks ?? last;
+  const left = 24;
+  const base = 238;
+  const plot = 200;
+  const slot = 336 / weeks.length;
+  const y = (chance: number) => base - chance * plot;
+  return (
+    <svg width="380" height="270" viewBox="0 0 380 270">
+      <line x1={left} x2={left + 336} y1={y(0.85)} y2={y(0.85)} stroke="#cfc9bc" strokeWidth="2" strokeDasharray="6 6" />
+      {weeks.map((week, i) => {
+        const chance = chanceWithinWeeks(forecast, week);
+        const x = left + i * slot + 4;
+        const top = y(chance);
+        return (
+          <rect
+            key={week}
+            x={x}
+            y={top}
+            width={slot - 8}
+            height={Math.max(2, base - top)}
+            rx="6"
+            fill={colors.accent}
+            fillOpacity={week <= p85 ? 1 : 0.28}
+          />
+        );
+      })}
+      <line x1={left} x2={left + 336} y1={base} y2={base} stroke="#cfc9bc" strokeWidth="2" />
+    </svg>
+  );
+}
+
+function parseExample() {
+  const history = parseHistory(exampleForecast.history);
+  return history.status === "ok" ? history.values : [1];
 }
 
 function Heat() {
@@ -92,7 +134,7 @@ function Heat() {
   );
 }
 
-export function toolShareImage(tool: Tool, title: [string, string], visual: "curve" | "heat") {
+export function toolShareImage(tool: Tool, title: [string, string], visual: "curve" | "heat" | "bars") {
   return new ImageResponse(
     (
       <div
@@ -145,7 +187,7 @@ export function toolShareImage(tool: Tool, title: [string, string], visual: "cur
               boxShadow: "0 30px 60px -30px rgba(16,18,22,0.35)",
             }}
           >
-            {visual === "curve" ? <Curve /> : <Heat />}
+            {visual === "curve" ? <Curve /> : visual === "heat" ? <Heat /> : <Bars />}
           </div>
         </div>
 

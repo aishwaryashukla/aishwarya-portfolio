@@ -61,7 +61,7 @@ Google Analytics 4 loads on every page in production builds only, so `npm run de
 | `pm_tool_export` | A tool is exported to CSV |
 | `pm_tool_example` / `pm_tool_clear` | "Load example" or "Start blank" is used |
 
-Each `pm_tool_*` event has a `tool` parameter (`three_point_estimator` or `risk_register`). In GA these are reported as the custom dimensions "Tool" (`tool`) and "Enquiry topic" (`topic`).
+Each `pm_tool_*` event has a `tool` parameter (`three_point_estimator`, `risk_register` or `monte_carlo_forecast`). In GA these are reported as the custom dimensions "Tool" (`tool`) and "Enquiry topic" (`topic`).
 
 ### Leaving out your own visits
 
